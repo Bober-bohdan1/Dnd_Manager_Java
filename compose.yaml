@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:18
+    container_name: dnd-postgres
+    environment:
+      POSTGRES_DB: dnd_manager
+      POSTGRES_USER: dnd_user
+      POSTGRES_PASSWORD: dnd_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
