@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Батьківський Spring Boot POM -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Ідентифікація проєкту -->
+    <groupId>com.dnd</groupId>
+    <artifactId>dnd-manager</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>DND Manager</name>
+    <description>Dungeons and Dragons Manager</description>
+
+    <!-- Підключення модулів -->
+    <modules>
+        <module>backend/common</module>
+        <module>backend/app</module>
+    </modules>
+
+    <!-- Спільні налаштування -->
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <springdoc.version>3.0.0</springdoc.version>
+        <commons-collections4.version>4.5.0</commons-collections4.version>
+    </properties>
+
+</project>
