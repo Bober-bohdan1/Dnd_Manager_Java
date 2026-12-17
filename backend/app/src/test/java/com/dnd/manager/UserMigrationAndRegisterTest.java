@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
-@Transactional // автоматично видалить тестового користувача після завершення тесту
+@Transactional
 class UserMigrationAndRegisterTest {
 
     @Autowired
@@ -23,7 +23,6 @@ class UserMigrationAndRegisterTest {
 
     @Test
     void shouldSaveUserIntoMigratedTable() {
-        // Підставте поля відповідно до вашого UserRegisterRequest
         UserRegisterRequest request = new UserRegisterRequest();
         request.setUsername("test_hero");
         request.setName("Aragorn");

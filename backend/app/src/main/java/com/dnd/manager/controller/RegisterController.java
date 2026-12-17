@@ -5,7 +5,6 @@ import com.dnd.manager.model.User;
 import com.dnd.manager.service.RegisterService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,7 +18,7 @@ public class RegisterController {
     private final RegisterService registerservice;
 
     @PostMapping
-    public ResponseEntity<User> create(@Valid @RequestBody UserRegisterRequest request){
+    public User create(@Valid @RequestBody UserRegisterRequest request){
         return registerservice.create(request);
     }
 }
