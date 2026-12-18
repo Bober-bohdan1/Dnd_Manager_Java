@@ -55,7 +55,7 @@ public class SecurityConfig {
 
         return  provider;
     }
-
+    @Bean
     private PasswordEncoder passwordEncoder() {
         return Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();
     }
