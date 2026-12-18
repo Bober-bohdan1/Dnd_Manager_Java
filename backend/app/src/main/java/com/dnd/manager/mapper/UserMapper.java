@@ -2,18 +2,13 @@ package com.dnd.manager.mapper;
 
 import com.dnd.manager.Dto.UserRegisterRequest;
 import com.dnd.manager.model.User;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class UserMapper {
+@Mapper(componentModel = "spring")
+public interface UserMapper {
 
-     public User toEntity(UserRegisterRequest request){
-         User user = new User();
-         user.setUsername(request.getUsername());
-         user.setName(request.getName());
-         user.setEmail(request.getEmail());
-         user.setRole(request.getRole());
-
-         return user;
-     }
+    @Mapping(target = "role", ignore = true)
+    @Mapping(target = "password", ignore = true)
+    User toEntity(UserRegisterRequest  request);
 }

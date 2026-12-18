@@ -6,16 +6,17 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Table;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
 import jakarta.persistence.GenerationType;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
+
 
 @Getter
 @Setter
 @Entity
-@Table(name = "User_app")
+@Table(name = "user_app")
 public class User {
 
     @Column(name = "id")
@@ -38,11 +39,8 @@ public class User {
     @Column(name = "description")
     private String description;
 
-    /*I use @Enumerated(EnumType.STRING),
-    but it causes an error because the role column in PostgreSQL uses a custom ENUM type
-     */
     @Column(name = "role")
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Enumerated(EnumType.STRING)
     private Role role;
 
     @Column(name = "avatar")
