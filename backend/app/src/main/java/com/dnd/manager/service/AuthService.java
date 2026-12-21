@@ -24,7 +24,6 @@ public class AuthService {
                 )
         );
 
-        String token = jwtService.generateToken(authentication);
-
+        return jwtService.generateToken(authentication);
         }
 }

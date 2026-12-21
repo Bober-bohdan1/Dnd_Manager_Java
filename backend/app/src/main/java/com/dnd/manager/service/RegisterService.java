@@ -2,6 +2,7 @@ package com.dnd.manager.service;
 
 
 import com.dnd.manager.Dto.UserRegisterRequest;
+import com.dnd.manager.Dto.UserResponse;
 import com.dnd.manager.mapper.UserMapper;
 import com.dnd.manager.model.Enum.Role;
 import com.dnd.manager.model.User;
@@ -19,14 +20,15 @@ public class RegisterService{
     private final UserMapper userMapper;
 
 
-    public User create(UserRegisterRequest request){
+    public UserResponse create(UserRegisterRequest request){
         User saveuser = userMapper.toEntity(request);
         saveuser.setPassword(passwordEncoder.encode(request.getPassword()));
         saveuser.setRole(request.getRole());
         if (saveuser.getRole() == null) {
             saveuser.setRole(Role.PLAYER);
         }
-
-        return repository.save(saveuser);
+        repository.save(saveuser);
+        UserResponse response = userMapper.toResponse(saveuser);
+        return response;
     }
 }

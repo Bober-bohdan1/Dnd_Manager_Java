@@ -1,17 +1,17 @@
-package com.dnd.utils;
+package com.dnd.manager.config;
 
-import com.dnd.manager.security.CustomUserDetails;
 import com.dnd.manager.security.CustomUserDetailsService;
+import com.dnd.utils.JwtService;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.web.authentication.WebAuthenticationDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -32,18 +32,27 @@ public class JwtFilter extends OncePerRequestFilter {
 
         if (header != null && header.startsWith("Bearer ")){
             token = header.substring(7);
-            email = jwtService.extractEmail(token);
+        } else {
+            filterChain.doFilter(request, response);
+            return;
         }
-        if(email != null && SecurityContextHolder.getContext().getAuthentication() == null){
+        try {
+            email = jwtService.extractEmail(token);
 
-            UserDetails user = detailsService.loadUserByUsername(email);
-            if (jwtService.validate(token,user)){
-                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(user,null , user.getAuthorities());
-                auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(auth);
+            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+
+                UserDetails user = detailsService.loadUserByUsername(email);
+                if (jwtService.validate(token, user)) {
+                    UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                    auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(auth);
+                }
+
+
             }
-
-
+        }
+        catch (JwtException | IllegalArgumentException | UsernameNotFoundException e) {
+            SecurityContextHolder.clearContext();
         }
         filterChain.doFilter(request, response);
     }

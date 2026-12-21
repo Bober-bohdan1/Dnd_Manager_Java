@@ -6,6 +6,7 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -19,13 +20,9 @@ import java.util.Date;
 
 @Component
 public class JwtService {
+    @Value("${jwt.secret}")
     private String secret_key;
 
-    public JwtService() throws NoSuchAlgorithmException {
-        KeyGenerator key = KeyGenerator.getInstance("HmacSHA256");
-        SecretKey sk =  key.generateKey();
-        secret_key = Base64.getEncoder().encodeToString(sk.getEncoded());
-    }
 
     public String generateToken(Authentication authentication) {
         Date now = new Date();

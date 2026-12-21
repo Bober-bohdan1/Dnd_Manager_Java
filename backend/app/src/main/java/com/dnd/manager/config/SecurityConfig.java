@@ -1,6 +1,5 @@
 package com.dnd.manager.config;
 
-import com.dnd.utils.JwtFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
