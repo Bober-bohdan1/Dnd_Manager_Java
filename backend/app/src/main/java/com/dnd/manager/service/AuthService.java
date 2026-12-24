@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 public class AuthService {
 
     private final JwtService jwtService;
-    AuthenticationManager authenticationManager;
+    private final AuthenticationManager authenticationManager;
 
     public String login(@Valid UserAuthRequest request) {
         Authentication authentication = authenticationManager.authenticate(

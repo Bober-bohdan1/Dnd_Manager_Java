@@ -14,7 +14,6 @@ import lombok.Setter;
 
 
 @Getter
-
 @Setter
 @Entity
 @Table(name = "user_app")
