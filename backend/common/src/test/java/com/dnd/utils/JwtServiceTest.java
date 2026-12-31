@@ -1,8 +1,10 @@
 package com.dnd.utils;
 
+import com.dnd.utils.properties.JwtProperties;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Encoders;
 import io.jsonwebtoken.security.Keys;
+import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -21,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-
+@RequiredArgsConstructor
 class JwtServiceTest {
 
     private static final String SECRET =
@@ -32,7 +34,10 @@ class JwtServiceTest {
 
     @BeforeEach
     void setUp() {
-        jwtService = new JwtService();
+        JwtProperties properties = new JwtProperties();
+        properties.setSecret(SECRET);
+
+        jwtService = new JwtService(properties);
 
         ReflectionTestUtils.setField(
                 jwtService,

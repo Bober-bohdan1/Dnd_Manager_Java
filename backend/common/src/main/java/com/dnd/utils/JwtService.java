@@ -27,6 +27,7 @@ public class JwtService {
     private final JwtProperties properties;
 
 
+
     public String generateToken(Authentication authentication) {
         Date now = new Date();
 
