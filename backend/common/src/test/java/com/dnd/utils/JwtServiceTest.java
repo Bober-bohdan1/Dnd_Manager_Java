@@ -16,7 +16,11 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 class JwtServiceTest {
 
@@ -86,7 +90,6 @@ class JwtServiceTest {
         String anotherSecret =
                 Encoders.BASE64.encode(new byte[32]);
 
-        // Створюємо інший ключ, щоб підпис відрізнявся
         byte[] differentBytes = new byte[32];
         differentBytes[0] = 1;
 
