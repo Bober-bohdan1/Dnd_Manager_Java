@@ -1,6 +1,6 @@
 package com.dnd.manager;
 
-import com.dnd.manager.Dto.UserRegisterRequest;
+import com.dnd.manager.dto.UserRegisterRequest;
 import com.dnd.manager.model.User;
 import com.dnd.manager.repository.UserRepository;
 import com.dnd.manager.service.RegisterService;

@@ -1,8 +1,8 @@
 package com.dnd.manager.service;
 
 
-import com.dnd.manager.Dto.UserRegisterRequest;
-import com.dnd.manager.Dto.UserResponse;
+import com.dnd.manager.dto.UserRegisterRequest;
+import com.dnd.manager.dto.UserResponse;
 import com.dnd.manager.mapper.UserMapper;
 import com.dnd.manager.model.Enum.Role;
 import com.dnd.manager.model.User;

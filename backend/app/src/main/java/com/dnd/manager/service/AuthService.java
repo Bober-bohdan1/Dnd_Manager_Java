@@ -1,9 +1,8 @@
 package com.dnd.manager.service;
 
-import com.dnd.manager.Dto.UserAuthRequest;
+import com.dnd.manager.dto.UserAuthRequest;
 import com.dnd.utils.JwtService;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

@@ -1,4 +1,4 @@
-package com.dnd.manager.Dto;
+package com.dnd.manager.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

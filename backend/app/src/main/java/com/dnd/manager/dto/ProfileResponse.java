@@ -1,4 +1,4 @@
-package com.dnd.manager.Dto;
+package com.dnd.manager.dto;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -14,4 +14,5 @@ public class ProfileResponse {
     String role;
     String avatar;
     String description;
+    String message;
 }

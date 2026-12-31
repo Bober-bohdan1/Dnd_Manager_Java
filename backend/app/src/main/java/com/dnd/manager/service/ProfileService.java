@@ -1,18 +1,20 @@
 package com.dnd.manager.service;
 
-import com.dnd.manager.Dto.ProfileRequest;
-import com.dnd.manager.Dto.ProfileResponse;
+import com.dnd.manager.dto.PasswordChangeRequest;
+import com.dnd.manager.dto.ProfileRequest;
+import com.dnd.manager.dto.ProfileResponse;
 import com.dnd.manager.mapper.ProfileMapper;
 import com.dnd.manager.model.User;
 import com.dnd.manager.repository.ProfileRepository;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class ProfileService {
 
     private final ProfileRepository repository;
@@ -28,28 +30,18 @@ public class ProfileService {
 
     public ProfileResponse edit(String email,ProfileRequest request) {
         User user = repository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException(email));
-        updateAvatar(user,request);
-        updateDescription(user,request);
-        updateUsername(user,request);
-        updatePassword(user,request);
+        mapper.updateUser(request,user);
         ProfileResponse response = mapper.toResponse(user);
         return response;
     }
 
-    public void updateAvatar(User user,ProfileRequest request){
-        user.setAvatar(request.getAvatar());
-        repository.save(user);
-    }
-    public void updateUsername(User user,ProfileRequest request){
-        user.setUsername(request.getUsername());
-        repository.save(user);
-    }
-    public void updatePassword(User user,ProfileRequest request){
-        user.setPassword(encoder.encode(request.getPassword()));
-        repository.save(user);
-    }
-    public void updateDescription(User user,ProfileRequest request){
-        user.setDescription(request.getDescription());
-        repository.save(user);
+    public ProfileResponse changePassword(String email,PasswordChangeRequest request) {
+        User user = repository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException(email));
+        if (request.getPassword() != null && !request.getPassword().isBlank()) {
+            String password = encoder.encode(request.getPassword());
+            mapper.updatePassword(password, user);
+            return mapper.toResponse(user);
+        }
+        throw new IllegalArgumentException("Password cannot be empty");
     }
 }
