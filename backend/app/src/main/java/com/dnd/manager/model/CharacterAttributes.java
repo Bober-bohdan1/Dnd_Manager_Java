@@ -11,6 +11,8 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
+import java.util.Map;
+
 @Getter
 @Setter
 @RequiredArgsConstructor
@@ -25,27 +27,6 @@ public class CharacterAttributes {
     @Column(name = "character_id")
     private Long characterId;
 
-    @Column(nullable = false)
-    private Integer health;
-
-    @Column(nullable = false)
-    private Integer armor;
-
-    @Column(nullable = false)
-    private Integer strength;
-
-    @Column(nullable = false)
-    private Integer dexterity;
-
-    @Column(nullable = false)
-    private Integer constitution;
-
-    @Column(nullable = false)
-    private Integer intelligence;
-
-    @Column(nullable = false)
-    private Integer wisdom;
-
-    @Column(nullable = false)
-    private Integer charisma;
+    @Column(name = "attributes")
+    private Map<String, Integer> attributes;
 }

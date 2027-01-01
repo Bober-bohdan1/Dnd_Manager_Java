@@ -13,12 +13,5 @@ CREATE TABLE character (
 CREATE TABLE character_attributes (
     id BIGINT GENERATE ALWAYS AS IDENTITY PRIMARY KEY,
     character_id BIGINT REFERENCES character(id) NOT NULL,
-    health INT NOT NULL,
-    armor INT NOT NULL,
-    strength  INT NOT NULL,
-    dexterity INT NOT NULL,
-    constitution INT NOT NULL,
-    intelligence INT NOT NULL,
-    wisdom INT NOT NULL,
-    charisma INT NOT NULL,
+    attributes JSONB NOT NULL
 );

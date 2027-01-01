@@ -1,7 +1,11 @@
 package com.dnd.manager.model;
 
+import com.dnd.manager.model.Enum.Class;
+import com.dnd.manager.model.Enum.Race;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -35,12 +39,14 @@ public class Character {
     @NotBlank
     @Size(max = 50)
     @Column(name = "race")
-    private String race;
+    @Enumerated(EnumType.STRING)
+    private Race race;
 
     @NotBlank
     @Size(max = 150)
     @Column(name = "class")
-    private String Class;
+    @Enumerated(EnumType.STRING)
+    private Class aClass;
 
     @Column(name = "level")
     private Integer level = 1;
