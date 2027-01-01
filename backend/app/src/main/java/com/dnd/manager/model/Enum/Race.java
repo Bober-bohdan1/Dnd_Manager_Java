@@ -1,5 +1,13 @@
 package com.dnd.manager.model.Enum;
 
 public enum Race {
-    ELF,DEMON
+    HUMAN,
+    ELF,
+    DWARF,
+    HALFLING,
+    DRAGONBORN,
+    GNORE,
+    HALFELF,
+    HALFOGR,
+    TIEFLING
 }
