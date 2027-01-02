@@ -89,9 +89,9 @@ class JwtServiceTest {
         String anotherSecret = Encoders.BASE64.encode(differentBytes);
 
         String token = createToken(
-                "test@email.com",
-                anotherSecret,
-                futureDate()
+             "test@email.com",
+              anotherSecret,
+              futureDate()
         );
 
         assertFalse(jwtService.validate(token, user));
