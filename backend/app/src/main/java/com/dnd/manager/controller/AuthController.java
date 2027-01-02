@@ -19,7 +19,7 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping
-    public String login(@Valid @RequestBody UserAuthRequest request){
+    public String login(@Valid @RequestBody UserAuthRequest request) {
         return authService.login(request);
     }
 }
