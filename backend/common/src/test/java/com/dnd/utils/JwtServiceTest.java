@@ -1,29 +1,22 @@
+
 package com.dnd.utils;
 
 import com.dnd.utils.properties.JwtProperties;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Encoders;
 import io.jsonwebtoken.security.Keys;
-import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
-import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
-@RequiredArgsConstructor
 class JwtServiceTest {
 
     private static final String SECRET =
@@ -38,12 +31,6 @@ class JwtServiceTest {
         properties.setSecret(SECRET);
 
         jwtService = new JwtService(properties);
-
-        ReflectionTestUtils.setField(
-                jwtService,
-                "secret_key",
-                SECRET
-        );
 
         user = User.builder()
                 .username("test@email.com")
@@ -92,13 +79,10 @@ class JwtServiceTest {
 
     @Test
     void shouldRejectTokenWithWrongSignature() {
-        String anotherSecret =
-                Encoders.BASE64.encode(new byte[32]);
-
         byte[] differentBytes = new byte[32];
         differentBytes[0] = 1;
 
-        anotherSecret = Encoders.BASE64.encode(differentBytes);
+        String anotherSecret = Encoders.BASE64.encode(differentBytes);
 
         String token = createToken(
                 "test@email.com",
