@@ -1,6 +1,7 @@
 package com.dnd.manager.controller;
 
 import com.dnd.manager.Dto.UserRegisterRequest;
+import com.dnd.manager.Dto.UserResponse;
 import com.dnd.manager.model.User;
 import com.dnd.manager.service.RegisterService;
 import jakarta.validation.Valid;
@@ -18,7 +19,7 @@ public class RegisterController {
     private final RegisterService registerservice;
 
     @PostMapping
-    public User create(@Valid @RequestBody UserRegisterRequest request){
+    public UserResponse create(@Valid @RequestBody UserRegisterRequest request){
         return registerservice.create(request);
     }
 }
