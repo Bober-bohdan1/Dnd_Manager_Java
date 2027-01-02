@@ -1,5 +1,7 @@
+
 package com.dnd.utils;
 
+import com.dnd.utils.properties.JwtProperties;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Encoders;
 import io.jsonwebtoken.security.Keys;
@@ -7,14 +9,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -32,13 +31,10 @@ class JwtServiceTest {
 
     @BeforeEach
     void setUp() {
-        jwtService = new JwtService();
+        JwtProperties properties = new JwtProperties();
+        properties.setSecret(SECRET);
 
-        ReflectionTestUtils.setField(
-                jwtService,
-                "secret_key",
-                SECRET
-        );
+        jwtService = new JwtService(properties);
 
         user = User.builder()
                 .username("test@email.com")
@@ -87,18 +83,15 @@ class JwtServiceTest {
 
     @Test
     void shouldRejectTokenWithWrongSignature() {
-        String anotherSecret =
-                Encoders.BASE64.encode(new byte[32]);
-
         byte[] differentBytes = new byte[32];
         differentBytes[0] = 1;
 
-        anotherSecret = Encoders.BASE64.encode(differentBytes);
+        String anotherSecret = Encoders.BASE64.encode(differentBytes);
 
         String token = createToken(
-                "test@email.com",
-                anotherSecret,
-                futureDate()
+             "test@email.com",
+              anotherSecret,
+              futureDate()
         );
 
         assertFalse(jwtService.validate(token, user));

@@ -1,11 +1,13 @@
 package com.dnd.utils;
 
+import com.dnd.utils.properties.JwtProperties;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
@@ -19,9 +21,11 @@ import java.util.Base64;
 import java.util.Date;
 
 @Component
+@RequiredArgsConstructor
 public class JwtService {
-    @Value("${jwt.secret}")
-    private String secret_key;
+
+    private final JwtProperties properties;
+
 
 
     public String generateToken(Authentication authentication) {
@@ -29,14 +33,15 @@ public class JwtService {
 
         return Jwts.builder()
                 .subject(authentication.getName())
-                .claim("role",authentication.getAuthorities())
+                .claim("role", authentication.getAuthorities())
                 .issuedAt(now)
                 .expiration(new Date(now.getTime() + 1000 * 60 * 60 * 30))
                 .signWith(getSecretKey())
                 .compact();
     }
-    public SecretKey getSecretKey(){
-        byte[] key = Decoders.BASE64.decode(secret_key);
+
+    public SecretKey getSecretKey() {
+        byte[] key = Decoders.BASE64.decode(properties.getSecret());
         return Keys.hmacShaKeyFor(key);
     }
 
@@ -59,7 +64,7 @@ public class JwtService {
             return email.equals(user.getUsername()) && extractAllClaims(token).getExpiration().after(new Date());
 
         } catch (JwtException | IllegalArgumentException e) {
-                return false;
+            return false;
         }
 
     }

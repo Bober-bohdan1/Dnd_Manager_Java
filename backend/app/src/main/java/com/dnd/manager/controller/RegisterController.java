@@ -1,8 +1,7 @@
 package com.dnd.manager.controller;
 
-import com.dnd.manager.Dto.UserRegisterRequest;
-import com.dnd.manager.Dto.UserResponse;
-import com.dnd.manager.model.User;
+import com.dnd.manager.dto.UserRegisterRequest;
+import com.dnd.manager.dto.UserResponse;
 import com.dnd.manager.service.RegisterService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

@@ -1,4 +1,4 @@
-package com.dnd.manager.Dto;
+package com.dnd.manager.dto;
 
 import com.dnd.manager.model.Enum.Role;
 import lombok.Getter;

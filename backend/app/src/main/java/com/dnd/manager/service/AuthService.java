@@ -1,6 +1,6 @@
 package com.dnd.manager.service;
 
-import com.dnd.manager.Dto.UserAuthRequest;
+import com.dnd.manager.dto.UserAuthRequest;
 import com.dnd.utils.JwtService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
